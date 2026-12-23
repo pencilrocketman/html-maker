@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ハッシュ関数のしくみ</title>
+<style>
+  body { font-family: -apple-system, "Hiragino Sans", sans-serif; line-height: 1.9; max-width: 720px; margin: 40px auto; padding: 0 24px; color: #222; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 19px; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  code { background: #f2f2f2; padding: 1px 5px; border-radius: 4px; }
+  .box { background: #f4f8ff; border: 1px solid #cfdcf5; border-radius: 8px; padding: 12px 16px; }
+</style>
+</head>
+<body>
+<h1>ハッシュ関数のしくみ</h1>
+<p>ハッシュ関数は、どんな長さのデータを入れても決まった長さの値を返す関数です。返ってくる値を<strong>ハッシュ値</strong>と呼びます。</p>
+
+<h2>同じ入力からは同じ値が出る</h2>
+<p>同じデータを入れると、いつでも同じハッシュ値が返ります。たとえば <code>hello</code> を SHA-256 に入れると、何度計算しても同じ 64 桁の 16 進数になります。</p>
+
+<h2>少し変えると大きく変わる</h2>
+<p>入力を 1 文字だけ変えると、ハッシュ値はまったく別の値になります。この性質を雪崩効果と呼びます。</p>
+<div class="box">入力が似ていても、ハッシュ値は似ません。ハッシュ値から元の入力を推測しにくいのはこのためです。</div>
+
+<h2>衝突</h2>
+<p>別々の入力から同じハッシュ値が出ることを衝突と呼びます。出力の長さが決まっているので、衝突は必ず存在します。安全なハッシュ関数では、衝突する入力の組を現実的な時間で見つけられません。</p>
+</body>
+</html>
