@@ -71,3 +71,7 @@ The default port is 4747. If you open an HTML file in a different folder, `open`
 - The sidebar and the text that `guide` and `wait` print for the AI are in Japanese only.
 - The server listens on 127.0.0.1 only and serves only the folder of the HTML file you opened.
 - If the AI rewrites the HTML and the selected text no longer exists, the comment loses its highlight and stays only in the sidebar.
+
+## License
+
+[MIT](LICENSE)

@@ -71,3 +71,7 @@ node bin/html-maker.mjs open examples/sample.html
 - 侧边栏的界面，以及 `guide` 和 `wait` 输出给 AI 的文字，目前只有日语。
 - 服务器只监听 127.0.0.1，并且只提供你打开的 HTML 所在文件夹里的文件。
 - 如果 AI 改写了 HTML，选中的文字不再存在，这条评论就不再高亮，只保留在侧边栏里。
+
+## 许可证
+
+[MIT](LICENSE)
