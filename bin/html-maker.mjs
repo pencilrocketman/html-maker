@@ -43,15 +43,7 @@ function save(html, data) {
   fs.renameSync(tmp, target);
 }
 
-// 最後の AI の返事より後に、送信済みのユーザーの発言があるスレッド
-function isPending(thread) {
-  for (let i = thread.messages.length - 1; i >= 0; i--) {
-    const m = thread.messages[i];
-    if (m.role === 'ai') return false;
-    if (m.sent) return true;
-  }
-  return false;
-}
+const isPending = (thread) => thread.messages.at(-1)?.role === 'user';
 
 function applyOp(data, body) {
   const at = new Date().toISOString();
@@ -71,28 +63,17 @@ function applyOp(data, body) {
         prefix: String(body.prefix || ''),
         suffix: String(body.suffix || ''),
         heading: String(body.heading || ''),
-        messages: [{ role: 'user', text, at, sent: false }],
+        messages: [{ role: 'user', text, at }],
       });
       break;
     }
     case 'message':
       if (!text) throw httpError(400, 'コメントが空です');
-      find(body.id).messages.push({ role: 'user', text, at, sent: false });
+      find(body.id).messages.push({ role: 'user', text, at });
       break;
-    case 'deleteMessage': {
-      const t = find(body.id);
-      const m = t.messages[body.index];
-      if (!m || m.role !== 'user' || m.sent) throw httpError(400, '送信済みの発言は消せません');
-      t.messages.splice(body.index, 1);
-      if (t.messages.length === 0) data.threads = data.threads.filter((x) => x !== t);
-      break;
-    }
     case 'deleteThread':
       find(body.id);
       data.threads = data.threads.filter((x) => x.id !== body.id);
-      break;
-    case 'submit':
-      for (const t of data.threads) for (const m of t.messages) if (m.role === 'user') m.sent = true;
       break;
     default:
       throw httpError(400, `不明な操作: ${body.op}`);
@@ -320,7 +301,6 @@ function formatPending(html, threads) {
     }
     out.push('やり取り:');
     for (const m of t.messages) {
-      if (m.role === 'user' && !m.sent) continue;
       out.push(`- ${m.role === 'ai' ? 'AI' : 'ユーザー'}: ${m.text.replace(/\n/g, '\n  ')}`);
     }
     out.push('');
