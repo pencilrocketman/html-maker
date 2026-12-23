@@ -121,11 +121,11 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
-const INJECT = '<script src="/__hm/client.js" defer></script>';
-
-function injectClient(html) {
+// data-mtime は配信した HTML の版。クライアントはこれと /__hm/state の htmlMtime を比べて更新を知る
+function injectClient(html, mtime) {
+  const tag = `<script src="/__hm/client.js" data-mtime="${mtime}" defer></script>`;
   const i = html.toLowerCase().lastIndexOf('</body>');
-  return i < 0 ? html + INJECT : html.slice(0, i) + INJECT + html.slice(i);
+  return i < 0 ? html + tag : html.slice(0, i) + tag + html.slice(i);
 }
 
 function readBody(req) {
@@ -213,7 +213,8 @@ function cmdServe(dir, port) {
     }
     const ext = path.extname(file).toLowerCase();
     if (ext === '.html' || ext === '.htm') {
-      return send(200, MIME[ext], injectClient(fs.readFileSync(file, 'utf8')));
+      // stat は読み込みより前に取ってある。読むあいだに書き換わっても古い版と見なされ、次のポーリングでもう一度更新される
+      return send(200, MIME[ext], injectClient(fs.readFileSync(file, 'utf8'), stat.mtimeMs));
     }
     return send(200, MIME[ext] || 'application/octet-stream', fs.readFileSync(file));
   };
