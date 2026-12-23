@@ -71,3 +71,7 @@ node bin/html-maker.mjs open examples/sample.html
 - サイドバーの表示と、`guide` と `wait` がAI向けに出力する文は日本語だけです
 - サーバーは 127.0.0.1 だけで待ち受け、開いたHTMLのフォルダの中だけを配信します
 - AIがHTMLを書き換えて選択した文がなくなると、そのコメントはハイライトされず、サイドバーにだけ残ります
+
+## ライセンス
+
+[MIT](LICENSE)
